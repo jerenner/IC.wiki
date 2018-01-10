@@ -1,3 +1,4 @@
-# tdetsim: "True" detsim - simulation of sensor responses from Geant4 output
+# tdetsim: "True" detsim
 
-Detsim is a way to simulate 
+## Summary
+tdetsim is a way to simulate the SiPM (and eventually PMT) responses starting from Nexus output (in HDF5).
