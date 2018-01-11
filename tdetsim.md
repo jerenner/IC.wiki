@@ -3,7 +3,7 @@
 ## Summary
 tdetsim is a way to simulate the SiPM (and eventually PMT) responses starting from Nexus output (in HDF5).
 
-´´´
+```python
 # read nexus information into a collection of MC hits
 mchits = read_nexus(cfg.nexus_file, cfg.Nevts, cfg.Nstart)
 
@@ -24,4 +24,4 @@ sipm_plane = simulate_tracking_plane(dvoxels, light_func, cfg.zbins_voxels)
 
 # save the SiPM waveforms
 write_waveforms(sipm_plane)
-´´´
+```
