@@ -11,5 +11,11 @@ The four major directions discussed at the meeting yesterday:
 - use 208Tl MC and data
 - after some discussion today, will probably involve comparing **voxels** generated from the fast simulation step
 
-3. "Ultimate" simulation
-- 
+3. "Ultimate" simulation for NEXT 2.0
+- "ideal" case calculation of signal vs. background rejection
+- employ diffusion corresponding to optimal case (Xe+He?)
+- assume background for a large radiopure detector with SiPMs only
+
+4. Pitch and EL parameters
+- perform fast MC + DNN analysis for varying parameters
+- consider SiPM pitch, EL gap width
