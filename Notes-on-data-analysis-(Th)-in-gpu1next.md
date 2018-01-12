@@ -5,7 +5,7 @@ The following runs were taken with a 228Th source:
 - run 4739
 
 ## Data location
-The raw pmaps containing sensor information for S1 and S2 peaks can be found in gpu1next at: `/data/analysis/RUN/hdf5/pmaps` where `RUN` is the corresponding run number
+The raw pmaps containing sensor information for S1 and S2 peaks can be found in gpu1next at: `/data/analysis/RUN/hdf5/pmaps` where `RUN` is the corresponding run number.
 
 ## Analysis scripts
 Some analysis scripts are located at: `/home/jrenner/production`
