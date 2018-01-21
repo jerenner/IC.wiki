@@ -1,6 +1,6 @@
 # tdetsim: "True" detsim
 
-## Status
+## Status (branch [tdetsim](https://github.com/jerenner/IC/tree/tdetsim))
 tdetsim is a way to simulate the SiPM (and eventually PMT) responses starting from Nexus output (in HDF5).  It performs the following:
 
 - [x] reads in true MC hits produced by Nexus and stored in HDF5 format
