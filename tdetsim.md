@@ -1,13 +1,13 @@
 # tdetsim: "True" detsim
 
-## Summary
+## Status
 tdetsim is a way to simulate the SiPM (and eventually PMT) responses starting from Nexus output (in HDF5).  It performs the following:
 
-- reads in true MC hits produced by Nexus and stored in HDF5 format
-- applies diffusion and smearing to each hit.
-- "voxelizes" the true MC hits by dividing space into a 3D grid and filling the cubical elements ("voxels") of that grid with the energy of the hits that lie inside them.
-- casts a cone of light on a plane of SiPM sensors for each voxel.  Once diffused and smeared, it is assumed that the voxels are now at the (x,y) locations at which the electrons they represent strike the EL plane, and the z-coordinate corresponds to the time at which they do so.  The light cone is assumed to emanate from a single point at the center of the voxel with an intensity that corresponds to its energy.
-- saves the simulated SiPM sensor values with the specified time binning.
+- [x] reads in true MC hits produced by Nexus and stored in HDF5 format
+- [x] applies diffusion and smearing to each hit.
+- [x] "voxelizes" the true MC hits by dividing space into a 3D grid and filling the cubical elements ("voxels") of that grid with the energy of the hits that lie inside them. (writes true voxels to file)
+- [ ] casts a cone of light on a plane of SiPM sensors for each voxel.  Once diffused and smeared, it is assumed that the voxels are now at the (x,y) locations at which the electrons they represent strike the EL plane, and the z-coordinate corresponds to the time at which they do so.  The light cone is assumed to emanate from a single point at the center of the voxel with an intensity that corresponds to its energy.
+- [ ] saves the simulated SiPM sensor values with the specified time binning.
 
 ## Current issues
 
