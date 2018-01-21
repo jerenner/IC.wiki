@@ -9,27 +9,7 @@ tdetsim is a way to simulate the SiPM (and eventually PMT) responses starting fr
 - casts a cone of light on a plane of SiPM sensors for each voxel.  Once diffused and smeared, it is assumed that the voxels are now at the (x,y) locations at which the electrons they represent strike the EL plane, and the z-coordinate corresponds to the time at which they do so.  The light cone is assumed to emanate from a single point at the center of the voxel with an intensity that corresponds to its energy.
 - saves the simulated SiPM sensor values with the specified time binning.
 
-A rough outline of the flow of the code:
+## Current issues
 
-```python
-# read nexus information into a collection of MC hits
-mchits = read_nexus(cfg.nexus_file, cfg.Nevts, cfg.Nstart)
-
-# apply diffusion and smearing
-dhits = diffuse_and_smear_hits(mchits, cfg.diff_transv,
-                                   cfg.diff_long, cfg.resolution_FWHM)
-
-# create voxels from the MC hits
-voxels = create_voxels(dhits,cfg.vox_size,
-                       cfg.detector_range, cfg.center_voxels)
-
-# write voxels to HDF5 if the option is set
-if(cfg.write_voxels):
-    write_voxels(voxels)
-
-# cast light on SiPM plane
-sipm_plane = simulate_tracking_plane(voxels, light_func, cfg.zbins_voxels)
-
-# save the SiPM waveforms
-write_waveforms(sipm_plane)
-```
+- the Nexus step seems to take significantly longer when HDF5 output is enabled, even if it is not set up to run the full simulation; this is likely because the HDF5 output includes waveforms (which are probably blank if they have not been filled, but writing them still takes a long time)
+- the writer for the true voxels is currently being defined in tdetsim_functions.py rather than some MC file in the IO folder: this can be moved later if necessary
