@@ -16,4 +16,4 @@ tdetsim is a way to simulate the SiPM (and eventually PMT) responses starting fr
 
 ## Current issues
 
-- the writer for the true voxels is currently being defined in tdetsim_functions.py rather than some MC file in the IO folder: this can be moved later if necessary
+- the writer for the true voxels is currently being defined in detsim_functions.py rather than some MC file in the IO folder: this can be moved later if necessary
