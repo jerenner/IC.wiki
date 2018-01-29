@@ -3,7 +3,7 @@
 ## Plan
 The diagram below roughly describes the currently proposed scheme of detsim:
 
-![](https://github.com/jerenner/IC/blob/tdetsim/invisible_cities/detsim/wiki/detsim_diagram.png)
+[![](https://github.com/jerenner/IC/blob/tdetsim/invisible_cities/detsim/wiki/detsim_diagram.png)](https://github.com/jerenner/IC/blob/tdetsim/invisible_cities/detsim/wiki/detsim_diagram.png)
 
 ## Status (branch [tdetsim](https://github.com/jerenner/IC/tree/tdetsim))
 tdetsim is a way to simulate the SiPM (and eventually PMT) responses starting from Nexus output (in HDF5).  It performs the following:
