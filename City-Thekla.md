@@ -1,3 +1,6 @@
+**Ideas**<br>
+_03/07/18_
+
 One potential approach is to make Thekla essentially an extended version of Penthesilea - that is, it reads in PMaps rather than Penthesilea hits.  This is sensible because in any reasonable analysis, stopping at the uncorrected hits is unlikely to be useful.  Thekla should essentially write (perhaps we can make these options that can be turned on and off):
 
 - uncorrected hits
