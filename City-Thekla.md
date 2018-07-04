@@ -13,6 +13,8 @@ Note that things are still not so organized.  In particular, `create_ntuple_even
 4. Makes an `NtupleCollection` from scratch
 5. Returns all 4 Collection objects as one which will later have to be split apart and written with their respective writers in an `ntuple_writer` function
 
+The problem is we want one city that performs several functions (produce hits, voxelize, make tracks, and make the ntuple) but `PCity` is designed so that ideally each city does one single thing.
+
 **Ideas**<br>
 _03/07/18_
 
