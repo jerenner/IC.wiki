@@ -1,3 +1,18 @@
+**Notes on changes made in IC**<br>
+_04/07/18_
+
+- `VoxelCollection` is now implemented like `TrackCollection` and `HitCollection`: it takes the event time and number and implements a `store` method to write the collection to a file; `Blob` and `Track` no longer inherit from `VoxelCollection`
+- `HitCity` now performs corrections on voxels, and the corrected energy is stored as `Ec` in the `Hit` class
+- `NtupleCity` inherits directly from `HitCity`
+- `true_voxels_writer` has been changed to `voxels_writer` and is to be used for both true and reconstructed voxels
+
+Note that things are still not so organized.  In particular, `create_ntuple_event`:
+1. Calls `create_hits_event` from its superclass `HitCity`
+2. Calls a Paolina function to voxelize and then makes a `VoxelCollection` from the results
+3. Calls another Paolina function 
+4. Makes an `NtupleCollection` from scratch
+5. Returns all 4 Collection objects as one which will later have to be split apart and written with their respective writers in an `ntuple_writer` function
+
 **Ideas**<br>
 _03/07/18_
 
