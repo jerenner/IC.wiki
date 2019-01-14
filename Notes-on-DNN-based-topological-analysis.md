@@ -29,8 +29,8 @@ cd sources/nexus
 
 To quickly generate e+e- events without the 511 keV gammas from positron annihilation (possibly adding additional unwanted tracks), the Geant physics list can be modified.  Place the following files in the `source/physics_lists/` subdirectory of the top-level nexus directory:
 
-G4EmStandardPhysics_option4_mod.cc<br>
-G4EmStandardPhysics_option4_mod.hh
+[G4EmStandardPhysics_option4_mod.hh](https://github.com/jerenner/ICARONB/blob/master/icaro/analysis/csth/topology/nexus/source/physics_lists/G4EmStandardPhysics_option4_mod.hh)<br>
+[G4EmStandardPhysics_option4_mod.cc](https://github.com/jerenner/ICARONB/blob/master/icaro/analysis/csth/topology/nexus/source/physics_lists/G4EmStandardPhysics_option4_mod.cc)
 
 Then compile nexus:
 ```console
@@ -48,10 +48,10 @@ scons: done building targets
 
 Now create a `macros/dnn/` subdirectory of the top-level nexus directory and place the following files there:
 
-MagBox_Xe_SE.init.mac<br>
-MagBox_Xe_SE.config.mac<br>
-MagBox_Xe_EPEM.init.mac<br>
-MagBox_Xe_EPEM.config.mac
+[MagBox_Xe_SE.init.mac](https://github.com/jerenner/ICARONB/blob/master/icaro/analysis/csth/topology/nexus/macros/dnn/MagBox_Xe_SE.init.mac)<br>
+[MagBox_Xe_SE.config.mac](https://github.com/jerenner/ICARONB/blob/master/icaro/analysis/csth/topology/nexus/macros/dnn/MagBox_Xe_SE.config.mac)<br>
+[MagBox_Xe_EPEM.init.mac](https://github.com/jerenner/ICARONB/blob/master/icaro/analysis/csth/topology/nexus/macros/dnn/MagBox_Xe_EPEM.init.mac)<br>
+[MagBox_Xe_EPEM.config.mac](https://github.com/jerenner/ICARONB/blob/master/icaro/analysis/csth/topology/nexus/macros/dnn/MagBox_Xe_EPEM.config.mac)
 
 In the `.config.mac` files, change the `/nexus/persistency/outputFile` field to the location at which the files should be output.  Finally nexus can be run.  For example, to run 10k events of single-electrons:
 ```console
