@@ -8,7 +8,7 @@ To install this software locally on neutrinos:
 
 - Download the Releases project from GitLab:
 ```console
- git clone https://next.ific.uv.es:8888/nextsw/Releases.git`
+ git clone https://next.ific.uv.es:8888/nextsw/Releases.git
 ```
 
 - Execute the `ReleaseManager` script using the neutrinos conf file to set the paths.  For example, to retrieve and build release v1_05_01:
