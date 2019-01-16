@@ -105,4 +105,28 @@ Once the configuration file is set, it can be run within the IC environment, for
 city detsim config/detsim.conf
 ```
 
-# 
+# DNN step
+The voxelized events can now be used to train and evaluate a DNN.  The relevant code can be found in the following Jupyter notebook:
+
+[NEXT classification notebook](https://github.com/jerenner/ICARONB/blob/master/icaro/analysis/csth/topology/dnn/NEXT_classification.ipynb)
+
+In the notebook the input data dimensions, voxel size, maximum spatial range of , and location of voxelized signal (e+e-) and background events (single electrons):
+
+```python
+# data dimensions
+xdim = 30
+ydim = 30
+zdim = 30
+
+# voxel size (in mm)
+vox_size = [15, 15, 15]
+
+# range of expected events (in one dimension)
+rng = 450
+
+# data location and training/test file numbers
+data_train_sg = "/data/detsim/true/15x15x15-1FWHM/EPEM"
+data_train_bg = "/data/detsim/true/15x15x15-1FWHM/SE"
+```
+
+The functions `read_MC` and `read_evts` together can be used to import the voxelized MC events and perform a pre-processing step (center the event in a grid of dimension `(xdim,ydim,zdim)` and normalize the total energy distribution).  The resulting numpy arrays can be saved to disk and later read in directly to avoid having to load the events again from voxels.  The DNN code in the notebook is based on Keras and Tensorflow, which can be installed using the `pip` Python package manager.  Note that if there are problems with Tensorflow and Python 3.7, it may not be possible to run Tensorflow from within the IC environment.
