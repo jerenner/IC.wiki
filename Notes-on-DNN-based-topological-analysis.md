@@ -110,7 +110,7 @@ The voxelized events can now be used to train and evaluate a DNN.  The relevant 
 
 [NEXT classification notebook](https://github.com/jerenner/ICARONB/blob/master/icaro/analysis/csth/topology/dnn/NEXT_classification.ipynb)
 
-In the notebook the input data dimensions, voxel size, maximum spatial range of , and location of voxelized signal (e+e-) and background events (single electrons):
+Note that you can download the notebook to your local directory by right-clicking the "Raw" button on Github (on the page just before the notebook begins, next to the "Blame" and "History" buttons), and clicking "Save Link As...".  In the notebook the input data dimensions, voxel size, maximum spatial range of , and location of voxelized signal (e+e-) and background events (single electrons):
 
 ```python
 # data dimensions
