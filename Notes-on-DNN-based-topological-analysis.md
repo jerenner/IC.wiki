@@ -110,7 +110,7 @@ The voxelized events can now be used to train and evaluate a DNN.  The relevant 
 
 [NEXT classification notebook](https://github.com/jerenner/ICARONB/blob/master/icaro/analysis/csth/topology/dnn/NEXT_classification.ipynb)
 
-Note that you can download the notebook to your local directory by right-clicking the "Raw" button on Github (on the page just before the notebook begins, next to the "Blame" and "History" buttons), and clicking "Save Link As...".  In the notebook the input data dimensions, voxel size, maximum spatial range of , and location of voxelized signal (e+e-) and background events (single electrons):
+Note that you can download the notebook to your local directory by right-clicking the "Raw" button on Github (on the page just before the notebook begins, next to the "Blame" and "History" buttons), and clicking "Save Link As...".  In the notebook the input data dimensions, voxel size, maximum spatial extent (in each dimension, in mm) of each event, and location of voxelized signal (e+e-) and background events (single electrons):
 
 ```python
 # data dimensions
@@ -129,4 +129,31 @@ data_train_sg = "/data/detsim/true/15x15x15-1FWHM/EPEM"
 data_train_bg = "/data/detsim/true/15x15x15-1FWHM/SE"
 ```
 
-The functions `read_MC` and `read_evts` together can be used to import the voxelized MC events and perform a pre-processing step (center the event in a grid of dimension `(xdim,ydim,zdim)` and normalize the total energy distribution).  The resulting numpy arrays can be saved to disk and later read in directly to avoid having to load the events again from voxels.  The DNN code in the notebook is based on Keras and Tensorflow, which can be installed using the `pip` Python package manager.  Note that if there are problems with Tensorflow and Python 3.7, it may not be possible to run Tensorflow from within the IC environment.
+- The functions `read_MC` and `read_evts` together can be used to import the voxelized MC events and perform a pre-processing step (center the event in a grid of dimension `(xdim,ydim,zdim)` and normalize the total energy distribution).  The resulting numpy arrays can be saved to disk and later read in directly to avoid having to load the events again from voxels.  Note that these functions expect `data_train_sg` to point to the _directory_ containing files output from the IC voxelization step.  The files should be named as `(name)_N_EPEM.h5`, where `N` is an integer beginning with 0 and `(name)` is any chosen name with no underscores `_`.  Similarly, the files in `data_train_bg` should be named `(name)_N_SE.h5`.
+
+- The DNN code in the notebook is based on Keras and Tensorflow, which can be installed using the `pip` Python package manager.  Note that if there are problems with Tensorflow and Python 3.7, it may not be possible to run Tensorflow from within the IC environment.
+
+# Running Jupyter notebooks on gpu1next
+Jupyter notebooks can be run on gpu1next using the command:
+
+```console
+jupyter-notebook &
+```
+
+(The command is issued with `&` to be able to log out of gpu1next and allow the notebook to continue to run in the background.  It is best to log out using the command `exit` rather than leaving the terminal open and allowing `ssh` to lose connection.) The notebook server should be opened on some available port and give a message similar to the following:
+
+```console
+    Copy/paste this URL into your browser when you connect for the first time,
+    to login with a token:
+        http://localhost:8888/?token=(token)
+```
+
+If there is an issue with the chosen port (8888 in the example above), a port can be specified manually using the flag `--port=8890`, for example.  Once this has been done, on the local machine the following command can be run to forward the Jupyter notebook to the same port:
+
+```console
+ssh -N -f -L localhost:8888:localhost:8888 user@gpu1next.ific.uv.es
+```
+
+Here replace `user` with your `gpu1next` username.  A prompt will appear asking for your `gpu1next` password.  After this, paste the URL with the token given when Jupyter was launched in a local web browser, and the notebook should appear.  
+
+You should be able to issue a command, and even if you turn off your machine, it should keep running within the notebook on gpu1next if you successfully logged out (without the ssh connection hanging).  When you return to your local machine you may need to issue the port forwarding `ssh -N -f -L ...` command above again, and then click Kernel->Reconnect within the notebook.  It should be ok if the port forwarding ssh command automatically disconnects.
