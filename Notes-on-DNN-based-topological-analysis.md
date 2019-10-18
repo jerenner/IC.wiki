@@ -157,3 +157,52 @@ ssh -N -f -L localhost:8888:localhost:8888 user@gpu1next.ific.uv.es
 Here replace `user` with your `gpu1next` username.  A prompt will appear asking for your `gpu1next` password.  After this, paste the URL with the token given when Jupyter was launched in a local web browser, and the notebook should appear.  
 
 You should be able to issue a command, and even if you turn off your machine, it should keep running within the notebook on gpu1next if you successfully logged out (without the ssh connection hanging).  When you return to your local machine you may need to issue the port forwarding `ssh -N -f -L ...` command above again, and then click Kernel->Reconnect within the notebook.  It should be ok if the port forwarding ssh command automatically disconnects.
+
+# Potential issue with CUDA shared libraries
+If, upon running Tensorflow using GPUs, it seems as though the GPUs are not being used, look carefully at the console output of the following:
+
+```
+import tensorflow
+tensorflow.config.experimental_list_devices()
+```
+
+The CUDA shared libraries should be loaded properly as follows:
+
+```
+2019-10-18 11:01:32.410807: I tensorflow/stream_executor/platform/default/dso_loader.cc:42] Successfully opened dynamic library libcudart.so.10.0
+2019-10-18 11:01:32.517129: I tensorflow/stream_executor/platform/default/dso_loader.cc:42] Successfully opened dynamic library libcublas.so.10.0
+2019-10-18 11:01:32.573676: I tensorflow/stream_executor/platform/default/dso_loader.cc:42] Successfully opened dynamic library libcufft.so.10.0
+2019-10-18 11:01:32.617910: I tensorflow/stream_executor/platform/default/dso_loader.cc:42] Successfully opened dynamic library libcurand.so.10.0
+2019-10-18 11:01:33.209738: I tensorflow/stream_executor/platform/default/dso_loader.cc:42] Successfully opened dynamic library libcusolver.so.10.0
+2019-10-18 11:01:33.271239: I tensorflow/stream_executor/platform/default/dso_loader.cc:42] Successfully opened dynamic library libcusparse.so.10.0
+2019-10-18 11:01:34.054583: I tensorflow/stream_executor/platform/default/dso_loader.cc:42] Successfully opened dynamic library libcudnn.so.7
+```
+
+If there is an error in loading one or more of the libraries, make sure that the version that Tensorflow is attempting to load is installed. One way to do this quickly is to install the correct version of `cudatoolkit` in Conda (in the example above, the correct library version would be 10.0). Try
+
+```
+conda search cudatoolkit
+```
+
+Example output:
+```
+# Name                  Version           Build  Channel
+cudatoolkit              5.5rc1              p0  pkgs/pro
+cudatoolkit               5.5.1              p0  pkgs/pro
+cudatoolkit                 6.0              p0  pkgs/pro
+cudatoolkit                 7.0               1  pkgs/pro
+cudatoolkit                 7.5               0  pkgs/free
+cudatoolkit                 7.5               2  pkgs/free
+cudatoolkit                 8.0               1  pkgs/free
+cudatoolkit                 8.0               3  pkgs/free
+cudatoolkit                 9.0      h13b8566_0  pkgs/main
+cudatoolkit                 9.2               0  pkgs/main
+cudatoolkit            10.0.130               0  pkgs/main
+cudatoolkit            10.1.168               0  pkgs/main
+```
+
+Then install the available version that matches the libraries Tensorflow is attempting to load. In this case, that would be 10.0.130:
+
+```
+conda install cudatoolkit=10.0.130
+```
