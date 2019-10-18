@@ -206,3 +206,9 @@ Then install the available version that matches the libraries Tensorflow is atte
 ```
 conda install cudatoolkit=10.0.130
 ```
+
+One may also need to install cuDNN:
+
+```
+conda install cudnn
+```
